@@ -20,7 +20,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm run build
       - run: pnpm test
-      - run: npm publish --provenance --access public
+      - run: npm publish --provenance --access public --tag latest
       - name: Create GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}

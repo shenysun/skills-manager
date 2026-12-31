@@ -73,7 +73,7 @@
   },
   "private": false,
   "bin": {
-    "skills-manager": "./dist/cli.js"
+    "skills-manager": "dist/cli.js"
   },
   "files": [
     "dist",
