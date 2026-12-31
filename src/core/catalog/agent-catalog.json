@@ -3,13 +3,13 @@
   "source": {
     "repo": "vercel-labs/skills",
     "files": [
-      "src/agents.ts",
-      "src/detect-agent.ts"
+      "src/agents/definitions.ts",
+      "src/agents/detect.ts"
     ],
-    "commit": "dd3ca3c85581e593434546a4016fb3a7e7b7f937",
-    "date": "2026-08-18T20:06:26Z",
+    "commit": "2a0efa6c45f4e7b550c7e67d7b47b295875cbd8a",
+    "date": "2026-12-22T06:28:45Z",
     "license": "MIT",
-    "notice": "Agent table extracted from vercel-labs/skills (src/agents.ts, src/detect-agent.ts, mirroring @vercel/detect-agent runtime detection). All MIT. Copyright (c) 2026 Vercel, Inc."
+    "notice": "Agent table extracted from vercel-labs/skills (src/agents/definitions.ts, src/agents/detect.ts, mirroring @vercel/detect-agent runtime detection). All MIT. Copyright (c) 2026 Vercel, Inc."
   },
   "pathVariables": [
     {
@@ -18,19 +18,28 @@
       "default": "~/.config"
     },
     {
+      "name": "autohandHome",
+      "envVar": "AUTOHAND_HOME",
+      "default": "~/.autohand"
+    },
+    {
+      "name": "claudeConfigDir",
+      "envVar": "CLAUDE_CONFIG_DIR",
+      "default": "~/.claude"
+    },
+    {
+      "name": "openclawStateDir",
+      "envVar": "OPENCLAW_STATE_DIR"
+    },
+    {
       "name": "codexHome",
       "envVar": "CODEX_HOME",
       "default": "~/.codex"
     },
     {
-      "name": "claudeHome",
-      "envVar": "CLAUDE_CONFIG_DIR",
-      "default": "~/.claude"
-    },
-    {
-      "name": "vibeHome",
-      "envVar": "VIBE_HOME",
-      "default": "~/.vibe"
+      "name": "grokHome",
+      "envVar": "GROK_HOME",
+      "default": "~/.grok"
     },
     {
       "name": "hermesHome",
@@ -38,14 +47,24 @@
       "default": "~/.hermes"
     },
     {
-      "name": "autohandHome",
-      "envVar": "AUTOHAND_HOME",
-      "default": "~/.autohand"
+      "name": "vibeHome",
+      "envVar": "VIBE_HOME",
+      "default": "~/.vibe"
     },
     {
-      "name": "grokHome",
-      "envVar": "GROK_HOME",
-      "default": "~/.grok"
+      "name": "qwenHome",
+      "envVar": "QWEN_HOME",
+      "default": "~/.qwen"
+    },
+    {
+      "name": "reasonixHome",
+      "envVar": "REASONIX_HOME",
+      "default": "~/.reasonix"
+    },
+    {
+      "name": "sarvamHome",
+      "envVar": "SARVAM_HOME",
+      "default": "~/.sarvam"
     },
     {
       "name": "zedAppDataHome",
@@ -72,7 +91,7 @@
       "id": "amp",
       "label": "Amp",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "$configHome/agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "$configHome/amp"
@@ -83,10 +102,27 @@
       "id": "antigravity",
       "label": "Antigravity",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "~/.gemini/antigravity/skills",
+      "globalSkillsDir": "~/.gemini/config/skills",
       "installProbe": {
-        "kind": "path-exists",
-        "path": "~/.gemini/antigravity"
+        "kind": "any",
+        "conditions": [
+          {
+            "kind": "path-exists",
+            "path": "~/.gemini/antigravity"
+          },
+          {
+            "kind": "path-exists",
+            "path": "~/.gemini/antigravity-ide"
+          },
+          {
+            "kind": "path-exists",
+            "path": "~/.gemini/config/skills"
+          },
+          {
+            "kind": "path-exists",
+            "path": "~/.gemini/config/config.json"
+          }
+        ]
       },
       "envProbe": {
         "kind": "env-set",
@@ -97,7 +133,7 @@
       "id": "antigravity-cli",
       "label": "Antigravity CLI",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "~/.gemini/antigravity-cli/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.gemini/antigravity-cli"
@@ -113,12 +149,20 @@
         "kind": "any",
         "conditions": [
           {
-            "kind": "cwd-path-exists",
-            "path": "data/skills"
+            "kind": "env-set",
+            "variable": "ASTRBOT_ROOT"
           },
           {
             "kind": "path-exists",
             "path": "~/.astrbot"
+          },
+          {
+            "kind": "cwd-path-exists",
+            "path": "astrbot"
+          },
+          {
+            "kind": "cwd-path-exists",
+            "path": "data/plugins"
           }
         ]
       },
@@ -127,8 +171,8 @@
     {
       "id": "autohand-code",
       "label": "Autohand Code CLI",
-      "skillsDir": ".autohand/skills",
-      "globalSkillsDir": "$autohandHome/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "$autohandHome"
@@ -138,8 +182,8 @@
     {
       "id": "augment",
       "label": "Augment",
-      "skillsDir": ".augment/skills",
-      "globalSkillsDir": "~/.augment/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.augment"
@@ -164,10 +208,10 @@
       "id": "claude-code",
       "label": "Claude Code",
       "skillsDir": ".claude/skills",
-      "globalSkillsDir": "$claudeHome/skills",
+      "globalSkillsDir": "$claudeConfigDir/skills",
       "installProbe": {
         "kind": "path-exists",
-        "path": "$claudeHome"
+        "path": "$claudeConfigDir"
       },
       "envProbe": {
         "kind": "any",
@@ -213,11 +257,15 @@
     {
       "id": "openclaw",
       "label": "OpenClaw",
-      "skillsDir": "skills",
+      "skillsDir": ".agents/skills",
       "globalSkillsDir": "~/.openclaw/skills",
       "installProbe": {
         "kind": "any",
         "conditions": [
+          {
+            "kind": "path-exists",
+            "path": "$openclawStateDir"
+          },
           {
             "kind": "path-exists",
             "path": "~/.openclaw"
@@ -290,8 +338,8 @@
     {
       "id": "codestudio",
       "label": "Code Studio",
-      "skillsDir": ".codestudio/skills",
-      "globalSkillsDir": "~/.codestudio/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.codestudio"
@@ -302,7 +350,7 @@
       "id": "codex",
       "label": "Codex",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "$codexHome/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "any",
         "conditions": [
@@ -337,8 +385,8 @@
     {
       "id": "command-code",
       "label": "Command Code",
-      "skillsDir": ".commandcode/skills",
-      "globalSkillsDir": "~/.commandcode/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.commandcode"
@@ -368,7 +416,7 @@
     {
       "id": "cortex",
       "label": "Cortex Code",
-      "skillsDir": ".cortex/skills",
+      "skillsDir": ".agents/skills",
       "globalSkillsDir": "~/.snowflake/cortex/skills",
       "installProbe": {
         "kind": "path-exists",
@@ -379,8 +427,8 @@
     {
       "id": "crush",
       "label": "Crush",
-      "skillsDir": ".crush/skills",
-      "globalSkillsDir": "~/.config/crush/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.config/crush"
@@ -391,7 +439,7 @@
       "id": "cursor",
       "label": "Cursor",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "~/.cursor/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.cursor"
@@ -415,7 +463,7 @@
       "id": "deepagents",
       "label": "Deep Agents",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "~/.deepagents/agent/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.deepagents"
@@ -425,8 +473,8 @@
     {
       "id": "devin",
       "label": "Devin for Terminal",
-      "skillsDir": ".devin/skills",
-      "globalSkillsDir": "$configHome/devin/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "$configHome/devin"
@@ -447,8 +495,8 @@
     {
       "id": "droid",
       "label": "Droid",
-      "skillsDir": ".factory/skills",
-      "globalSkillsDir": "~/.factory/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.factory"
@@ -479,7 +527,7 @@
       "id": "firebender",
       "label": "Firebender",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "~/.firebender/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.firebender"
@@ -490,7 +538,7 @@
       "id": "forgecode",
       "label": "ForgeCode",
       "skillsDir": ".forge/skills",
-      "globalSkillsDir": "~/.forge/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.forge"
@@ -498,10 +546,21 @@
       "envProbe": null
     },
     {
+      "id": "fx",
+      "label": "fx",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
+      "installProbe": {
+        "kind": "path-exists",
+        "path": "~/.fx"
+      },
+      "envProbe": null
+    },
+    {
       "id": "gemini-cli",
       "label": "Gemini CLI",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "~/.gemini/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.gemini"
@@ -515,7 +574,7 @@
       "id": "github-copilot",
       "label": "GitHub Copilot",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "~/.copilot/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.copilot"
@@ -541,8 +600,8 @@
     {
       "id": "goose",
       "label": "Goose",
-      "skillsDir": ".goose/skills",
-      "globalSkillsDir": "$configHome/goose/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "$configHome/goose"
@@ -552,8 +611,8 @@
     {
       "id": "grok",
       "label": "Grok Build",
-      "skillsDir": ".grok/skills",
-      "globalSkillsDir": "$grokHome/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "$grokHome"
@@ -563,7 +622,7 @@
     {
       "id": "hermes-agent",
       "label": "Hermes Agent",
-      "skillsDir": ".hermes/skills",
+      "skillsDir": ".agents/skills",
       "globalSkillsDir": "$hermesHome/skills",
       "installProbe": {
         "kind": "path-exists",
@@ -586,7 +645,7 @@
       "id": "jazz",
       "label": "Jazz",
       "skillsDir": ".jazz/skills",
-      "globalSkillsDir": "~/.jazz/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "any",
         "conditions": [
@@ -605,8 +664,8 @@
     {
       "id": "junie",
       "label": "Junie",
-      "skillsDir": ".junie/skills",
-      "globalSkillsDir": "~/.junie/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.junie"
@@ -614,32 +673,30 @@
       "envProbe": null
     },
     {
-      "id": "iflow-cli",
-      "label": "iFlow CLI",
-      "skillsDir": ".iflow/skills",
-      "globalSkillsDir": "~/.iflow/skills",
-      "installProbe": {
-        "kind": "path-exists",
-        "path": "~/.iflow"
-      },
-      "envProbe": null
-    },
-    {
       "id": "kilo",
       "label": "Kilo Code",
-      "skillsDir": ".kilocode/skills",
-      "globalSkillsDir": "~/.kilocode/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
-        "kind": "path-exists",
-        "path": "~/.kilocode"
+        "kind": "any",
+        "conditions": [
+          {
+            "kind": "path-exists",
+            "path": "~/.kilo"
+          },
+          {
+            "kind": "path-exists",
+            "path": "~/.kilocode"
+          }
+        ]
       },
       "envProbe": null
     },
     {
       "id": "kimchi",
       "label": "Kimchi",
-      "skillsDir": ".kimchi/skills",
-      "globalSkillsDir": "~/.config/kimchi/harness/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.config/kimchi"
@@ -669,8 +726,8 @@
     {
       "id": "kiro-cli",
       "label": "Kiro CLI",
-      "skillsDir": ".kiro/skills",
-      "globalSkillsDir": "~/.kiro/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.kiro"
@@ -713,8 +770,8 @@
     {
       "id": "mcpjam",
       "label": "MCPJam",
-      "skillsDir": ".mcpjam/skills",
-      "globalSkillsDir": "~/.mcpjam/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.mcpjam"
@@ -724,8 +781,8 @@
     {
       "id": "minimax-code",
       "label": "MiniMax Code",
-      "skillsDir": ".minimax/skills",
-      "globalSkillsDir": "~/.minimax/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "any",
         "conditions": [
@@ -744,8 +801,8 @@
     {
       "id": "mistral-vibe",
       "label": "Mistral Vibe",
-      "skillsDir": ".vibe/skills",
-      "globalSkillsDir": "$vibeHome/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "$vibeHome"
@@ -766,8 +823,8 @@
     {
       "id": "mux",
       "label": "Mux",
-      "skillsDir": ".mux/skills",
-      "globalSkillsDir": "~/.mux/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.mux"
@@ -778,7 +835,7 @@
       "id": "opencode",
       "label": "OpenCode",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "$configHome/opencode/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "$configHome/opencode"
@@ -791,8 +848,8 @@
     {
       "id": "openhands",
       "label": "OpenHands",
-      "skillsDir": ".openhands/skills",
-      "globalSkillsDir": "~/.openhands/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.openhands"
@@ -802,7 +859,7 @@
     {
       "id": "ona",
       "label": "Ona",
-      "skillsDir": ".ona/skills",
+      "skillsDir": ".agents/skills",
       "globalSkillsDir": "~/.ona/skills",
       "installProbe": {
         "kind": "path-exists",
@@ -813,8 +870,8 @@
     {
       "id": "pi",
       "label": "Pi",
-      "skillsDir": ".pi/skills",
-      "globalSkillsDir": "~/.pi/agent/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.pi/agent"
@@ -824,8 +881,8 @@
     {
       "id": "posit-assistant",
       "label": "Posit Assistant",
-      "skillsDir": ".posit/assistant/skills",
-      "globalSkillsDir": "~/.posit/assistant/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "any",
         "conditions": [
@@ -844,8 +901,8 @@
     {
       "id": "qoder",
       "label": "Qoder",
-      "skillsDir": ".qoder/skills",
-      "globalSkillsDir": "~/.qoder/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.qoder"
@@ -855,8 +912,8 @@
     {
       "id": "qoder-cn",
       "label": "Qoder CN",
-      "skillsDir": ".qoder/skills",
-      "globalSkillsDir": "~/.qoder-cn/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.qoder-cn"
@@ -866,11 +923,11 @@
     {
       "id": "qwen-code",
       "label": "Qwen Code",
-      "skillsDir": ".qwen/skills",
-      "globalSkillsDir": "~/.qwen/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
-        "path": "~/.qwen"
+        "path": "$qwenHome"
       },
       "envProbe": null
     },
@@ -878,7 +935,7 @@
       "id": "replit",
       "label": "Replit",
       "skillsDir": ".agents/skills",
-      "globalSkillsDir": "$configHome/agents/skills",
+      "globalSkillsDir": null,
       "installProbe": {
         "kind": "cwd-path-exists",
         "path": ".replit"
@@ -891,30 +948,39 @@
     {
       "id": "reasonix",
       "label": "Reasonix",
-      "skillsDir": ".reasonix/skills",
-      "globalSkillsDir": "~/.reasonix/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
-        "path": "~/.reasonix"
+        "path": "$reasonixHome"
       },
       "envProbe": null
     },
     {
       "id": "rovodev",
       "label": "Rovo Dev",
-      "skillsDir": ".rovodev/skills",
-      "globalSkillsDir": "~/.rovodev/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
-        "kind": "path-exists",
-        "path": "~/.rovodev"
+        "kind": "any",
+        "conditions": [
+          {
+            "kind": "path-exists",
+            "path": "~/.rovo"
+          },
+          {
+            "kind": "path-exists",
+            "path": "~/.rovodev"
+          }
+        ]
       },
       "envProbe": null
     },
     {
       "id": "roo",
       "label": "Roo Code",
-      "skillsDir": ".roo/skills",
-      "globalSkillsDir": "~/.roo/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.roo"
@@ -922,10 +988,21 @@
       "envProbe": null
     },
     {
+      "id": "sarvam-code",
+      "label": "Sarvam Code",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
+      "installProbe": {
+        "kind": "path-exists",
+        "path": "$sarvamHome"
+      },
+      "envProbe": null
+    },
+    {
       "id": "tabnine-cli",
       "label": "Tabnine CLI",
-      "skillsDir": ".tabnine/agent/skills",
-      "globalSkillsDir": "~/.tabnine/agent/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.tabnine"
@@ -990,8 +1067,8 @@
     {
       "id": "windsurf",
       "label": "Windsurf",
-      "skillsDir": ".windsurf/skills",
-      "globalSkillsDir": "~/.codeium/windsurf/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.codeium/windsurf"
@@ -1025,8 +1102,8 @@
     {
       "id": "zcode",
       "label": "ZCode",
-      "skillsDir": ".zcode/skills",
-      "globalSkillsDir": "~/.zcode/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "any",
         "conditions": [
@@ -1045,8 +1122,8 @@
     {
       "id": "zencoder",
       "label": "Zencoder",
-      "skillsDir": ".zencoder/skills",
-      "globalSkillsDir": "~/.zencoder/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.zencoder"
@@ -1056,8 +1133,8 @@
     {
       "id": "zenflow",
       "label": "Zenflow",
-      "skillsDir": ".zencoder/skills",
-      "globalSkillsDir": "~/.zencoder/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.zencoder"
@@ -1078,8 +1155,8 @@
     {
       "id": "pochi",
       "label": "Pochi",
-      "skillsDir": ".pochi/skills",
-      "globalSkillsDir": "~/.pochi/skills",
+      "skillsDir": ".agents/skills",
+      "globalSkillsDir": "~/.agents/skills",
       "installProbe": {
         "kind": "path-exists",
         "path": "~/.pochi"

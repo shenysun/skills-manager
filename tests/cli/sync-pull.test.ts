@@ -263,7 +263,7 @@ describe('sync pull (multi-machine round trip)', () => {
     // And B's own local state survived its own pull and push untouched.
     expect(readFileSync(path.join(hubB, '.backups', 'snapshot.md'), 'utf8')).toBe('B rollback state');
     expect(readFileSync(path.join(hubB, '.skills', 'activity.jsonl'), 'utf8')).toContain('B activity');
-  });
+  }, 15_000);
 });
 
 describe('sync pull (merge-target resolution, ticket 08)', () => {

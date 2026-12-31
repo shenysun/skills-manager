@@ -34,7 +34,8 @@ function services(snapshotDate: string) {
 
 describe('doctor catalog snapshot age', () => {
   it('reports snapshot info in the report without warning when fresh', () => {
-    const s = services('2026-08-20T00:00:00Z');
+    const freshDate = new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString();
+    const s = services(freshDate);
     const report = s.doctor.check();
     expect(report.catalog).toMatchObject({ source: 'injected', commit: 'fixture-commit' });
     expect(report.catalog.ageDays).toBeLessThan(90);
@@ -42,7 +43,8 @@ describe('doctor catalog snapshot age', () => {
   });
 
   it('warns with refresh guidance when the snapshot is stale', () => {
-    const s = services('2025-01-01T00:00:00Z');
+    const staleDate = new Date(Date.now() - 120 * 24 * 60 * 60 * 1000).toISOString();
+    const s = services(staleDate);
     const report = s.doctor.check();
     expect(report.warnings.join('\n')).toMatch(/Agent catalog snapshot is \d+ days old/);
     expect(report.warnings.join('\n')).toMatch(/catalog refresh/);

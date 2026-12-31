@@ -7,10 +7,12 @@
  */
 import { writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { extractCatalogSnapshot } from '../src/core/catalog/extract.js';
-
-const RAW_BASE = 'https://raw.githubusercontent.com/vercel-labs/skills/main';
-const COMMIT_API = 'https://api.github.com/repos/vercel-labs/skills/commits?path=src/agents.ts&per_page=1';
+import {
+  extractCatalogSnapshot,
+  UPSTREAM_CATALOG_FILES,
+  UPSTREAM_COMMIT_API,
+  UPSTREAM_RAW_BASE,
+} from '../src/core/catalog/extract.js';
 
 async function fetchText(url: string): Promise<string> {
   const response = await fetch(url);
@@ -21,9 +23,9 @@ async function fetchText(url: string): Promise<string> {
 const target = path.join(import.meta.dirname, '..', 'src', 'core', 'catalog', 'agent-catalog.json');
 
 const [agentsTs, detectAgentTs, commitJson] = await Promise.all([
-  fetchText(`${RAW_BASE}/src/agents.ts`),
-  fetchText(`${RAW_BASE}/src/detect-agent.ts`),
-  fetchText(COMMIT_API),
+  fetchText(`${UPSTREAM_RAW_BASE}/${UPSTREAM_CATALOG_FILES[0]}`),
+  fetchText(`${UPSTREAM_RAW_BASE}/${UPSTREAM_CATALOG_FILES[1]}`),
+  fetchText(UPSTREAM_COMMIT_API),
 ]);
 const commit = JSON.parse(commitJson)[0].sha as string;
 const date = JSON.parse(commitJson)[0].commit.committer.date as string;

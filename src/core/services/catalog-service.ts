@@ -6,12 +6,10 @@ import type { SkillHome } from '../model/index.js';
 import type { FileSystemPort } from '../ports/filesystem.js';
 import { SkillsManagerError } from '../../shared/errors.js';
 import { detectAgents } from '../catalog/evaluate-detection.js';
-import { extractCatalogSnapshot } from '../catalog/extract.js';
+import { extractCatalogSnapshot, UPSTREAM_CATALOG_FILES, UPSTREAM_COMMIT_API, UPSTREAM_RAW_BASE } from '../catalog/extract.js';
 import { resolveCatalogTemplate } from '../catalog/resolve-path.js';
 import { validateCatalogSnapshot } from '../catalog/validate-snapshot.js';
 
-const RAW_BASE = 'https://raw.githubusercontent.com/vercel-labs/skills/main';
-const COMMIT_API = 'https://api.github.com/repos/vercel-labs/skills/commits?path=src/agents.ts&per_page=1';
 const BUNDLED_SNAPSHOT_URL = new URL('../catalog/agent-catalog.json', import.meta.url);
 
 export type CatalogServiceOptions = {
@@ -95,9 +93,9 @@ export class CatalogService {
   async refresh(): Promise<{ commit: string; date: string; agentCount: number; wroteTo: string }> {
     const fetchText = this.options.fetchText ?? defaultFetchText;
     const [agentsTs, detectAgentTs, commitJson] = await Promise.all([
-      fetchText(`${RAW_BASE}/src/agents.ts`),
-      fetchText(`${RAW_BASE}/src/detect-agent.ts`),
-      fetchText(COMMIT_API),
+      fetchText(`${UPSTREAM_RAW_BASE}/${UPSTREAM_CATALOG_FILES[0]}`),
+      fetchText(`${UPSTREAM_RAW_BASE}/${UPSTREAM_CATALOG_FILES[1]}`),
+      fetchText(UPSTREAM_COMMIT_API),
     ]);
     const [entry] = JSON.parse(commitJson) as Array<{ sha: string; commit: { committer: { date: string } } }>;
     if (!entry) throw new SkillsManagerError('catalog_refresh_failed', 'Upstream commit endpoint returned no entries');

@@ -14,6 +14,7 @@ import {
   type SkillHome,
   type SkillName,
 } from '../model/index.js';
+import { resolveCatalogTemplate } from '../catalog/resolve-path.js';
 import type { CatalogService } from './catalog-service.js';
 import { isBrokenSymlink, type FileSystemPort } from '../ports/filesystem.js';
 import { SkillsManagerError } from '../../shared/errors.js';
@@ -794,12 +795,17 @@ export class DistributeService {
 
   /** Family representative for a legacy consumer tag: one catalog id whose global dir matches the old hardcoded path. */
   private legacyConsumerAgent(consumer: string): string {
+    const snapshot = this.catalog.load();
     if (consumer === 'claude') {
-      const agent = this.catalog.load().agents.find((item) => item.globalSkillsDir?.startsWith('$claudeHome') || item.globalSkillsDir === '~/.claude/skills');
+      const agent = snapshot.agents.find(
+        (item) =>
+          item.globalSkillsDir !== null &&
+          resolveCatalogTemplate(item.globalSkillsDir, { variables: snapshot.pathVariables, homeDir: '~', env: {} }) === '~/.claude/skills',
+      );
       if (!agent) throw new SkillsManagerError('distribute_unknown_agent', 'Catalog has no agent for the legacy claude runtime path');
       return agent.id;
     }
-    const family = this.catalog.load().agents.filter((item) => item.globalSkillsDir === '~/.agents/skills');
+    const family = snapshot.agents.filter((item) => item.globalSkillsDir === '~/.agents/skills');
     if (family.length === 0) throw new SkillsManagerError('distribute_unknown_agent', 'Catalog has no shared ~/.agents/skills family for the legacy agents tag');
     return family.map((item) => item.id).sort()[0];
   }

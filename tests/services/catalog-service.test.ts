@@ -31,11 +31,11 @@ function upstreamFixture(name: string) {
 }
 
 function fakeFetch() {
-  const commitApi = JSON.stringify([{ sha: 'newcommit123', commit: { committer: { date: '2026-08-20T00:00:00Z' } } }]);
+  const commitApi = JSON.stringify([{ sha: 'newcommit123', commit: { committer: { date: '2026-12-22T06:28:45Z' } } }]);
   return async (url: string) => {
-    if (url.includes('api.github.com')) return commitApi;
-    if (url.endsWith('agents.ts')) return upstreamFixture('agents.ts');
-    if (url.endsWith('detect-agent.ts')) return upstreamFixture('detect-agent.ts');
+    if (url.includes('api.github.com') && url.includes('path=src/agents/definitions.ts')) return commitApi;
+    if (url.endsWith('/src/agents/definitions.ts')) return upstreamFixture('definitions.ts');
+    if (url.endsWith('/src/agents/detect.ts')) return upstreamFixture('detect.ts');
     throw new Error(`unexpected fetch ${url}`);
   };
 }

@@ -298,7 +298,7 @@ Mirror writes count toward the content fingerprint like any edit — stale copy 
 
 The agent table (ids, runtime paths, detection rules) ships as a bundled snapshot extracted from [vercel-labs/skills](https://github.com/vercel-labs/skills) (MIT; attribution inside the file). `skills-manager catalog info` shows the snapshot stamp (upstream commit, date, age) and the detected agent set — the same determination `npx skills` makes with no `-a`. `skills-manager catalog refresh` re-downloads upstream, re-extracts, and stores the newer snapshot as a hub-local override at `<home>/.skills/agent-catalog.json`; doctor warns when the effective snapshot is older than 90 days.
 
-To regenerate the checked-in snapshot during development: `pnpm run catalog:extract` (downloads `src/agents.ts` + `src/detect-agent.ts`, extracts, writes `src/core/catalog/agent-catalog.json`).
+To regenerate the checked-in snapshot during development: `pnpm run catalog:extract` (downloads `src/agents/definitions.ts` + `src/agents/detect.ts`, extracts, writes `src/core/catalog/agent-catalog.json`).
 
 `<source>` can be a GitHub shorthand (`owner/repo`), Git URL, GitHub tree URL, or local path.
 
